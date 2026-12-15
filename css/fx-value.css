@@ -1,0 +1,76 @@
+/* NEUTRAL value figures (js/fx-value.js). White ground, ink type, prism light only where something connects or grows. */
+.fxv { position: relative; overflow: clip; }
+.fxv .intro { max-width: 36em; }
+.fxv-fig { margin-top: clamp(40px, 5vw, 80px); position: relative; }
+[data-fx] svg { display: block; width: 100%; height: auto; overflow: visible; }
+[data-fx] text { font-family: var(--sans); }
+
+/* read aloud; the figure shows it. Without JavaScript it is the content. */
+.fx-alt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+html:not(.js) .fx-alt { position: static; width: auto; height: auto; clip-path: none; white-space: normal; margin-top: 24px; display: grid; gap: 12px; }
+html:not(.js) [data-fx] { display: none; }
+
+/* 1. one window */
+[data-fx="madoguchi"] { max-width: 1120px; margin: 0 auto; text-align: center; }
+.fx-m-cap { display: grid; font: 500 clamp(21px, 2vw, 28px)/1.5 var(--serif); letter-spacing: .06em; color: var(--ink); margin-bottom: clamp(8px, 2vw, 24px); }
+.fx-m-cap span { grid-area: 1 / 1; transition: opacity .7s var(--ease), transform .9s var(--ease); }
+.fx-m-cap .b { color: var(--ink-3); }
+.fx-m-cap .a { opacity: 0; transform: translateY(10px); }
+.fx-m-cap.on .b { opacity: 0; transform: translateY(-10px); }
+.fx-m-cap.on .a { opacity: 1; transform: none; }
+.m-ct { font-family: var(--serif) !important; font-weight: 600; fill: var(--ink); letter-spacing: .04em; }
+.m-nt { font-weight: 700; fill: #fff; letter-spacing: .14em; }
+.m-vt { font-weight: 600; letter-spacing: .03em; }
+.m-vt.b { fill: #7C838E; font-weight: 500; }
+.m-vt.a { fill: var(--ink); }
+.fx-replay { margin-top: 12px; }
+
+/* 2. the year together */
+.i-h { font-family: var(--serif) !important; font-weight: 600; fill: var(--ink); letter-spacing: .08em; }
+.i-d { fill: var(--ink-2); letter-spacing: .03em; }
+.i-mini .mt { font-size: 14.5px; font-weight: 700; fill: var(--ink); }
+.i-mini .ms { font-size: 11.5px; fill: var(--ink-3); }
+.i-mini .mb { font-size: 12.5px; fill: var(--ink-2); }
+.i-mini .mp { font-size: 13px; font-weight: 700; fill: #2350E8; }
+.i-mini .mc { font-size: 12px; font-weight: 600; fill: var(--ink); text-anchor: middle; }
+.i-mini .mw { font-size: 11.5px; font-weight: 600; fill: #D23F46; text-anchor: middle; }
+.i-mini .mn { font-size: 11.5px; fill: var(--ink-2); font-variant-numeric: tabular-nums; }
+.i-mini .mh { font-size: 12.5px; font-weight: 700; fill: var(--ink); }
+.i-mini .mx { font-size: 10.5px; fill: var(--ink-2); text-anchor: middle; }
+.i-mini .mtv { font-family: var(--serif); font-size: 15px; font-weight: 600; fill: var(--ink); }
+.i-mini .mhero { font-size: 11px; font-weight: 700; fill: #fff; }
+.i-mini .mbtn { font-size: 10px; font-weight: 700; fill: #fff; text-anchor: middle; }
+.i-mini .mf rect { fill: #F1F3F7; }
+.i-mini .mf rect.hot { fill: #FDECEC; }
+.i-mini .tv-step circle { fill: #fff; stroke: #5B6BFF; stroke-width: 2; }
+
+/* 3. one year on: the bar shrinks and uncovers where it started */
+[data-fx="henka"] { display: grid; gap: clamp(48px, 5.5vw, 80px); }
+.fx-h-row { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "name val" "track track"; align-items: end; column-gap: 24px; }
+.fx-h-name { grid-area: name; padding-bottom: .55em; font: 600 clamp(20px, 1.9vw, 27px)/1.45 var(--serif); color: var(--ink); letter-spacing: .05em; }
+.fx-h-val { grid-area: val; display: flex; align-items: baseline; gap: 0 .2em; color: #A3AAB5; transition: color .8s; white-space: nowrap; }
+.fx-h-row.on .fx-h-val { color: var(--ink); }
+.fx-h-val b { font: 500 clamp(68px, 7.4vw, 112px)/1 var(--serif); font-variant-numeric: tabular-nums; margin: 0 .04em; }
+.fx-h-u { font-size: clamp(17px, 1.4vw, 21px); font-weight: 600; }
+.fx-h-track { grid-area: track; position: relative; height: 46px; margin-top: 16px; border-radius: 23px; background: #EEF0F4; }
+.fx-h-was { position: absolute; right: 22px; top: 50%; transform: translateY(-50%); display: flex; gap: .7em; font-size: 15.5px; font-weight: 600; color: var(--ink-3); white-space: nowrap; opacity: 0; }
+.fx-h-was span { font-weight: 500; }
+.fx-h-bar, .fx-h-fill { font-style: normal; }
+.fx-h-bar { position: absolute; inset: 0 auto 0 0; width: 0; border-radius: inherit; background: #B9BFC9; overflow: hidden; display: block; }
+.fx-h-fill { position: absolute; inset: 0; display: block; background: linear-gradient(90deg, #2350E8, #4E7BEF 60%, #6E8BF5); opacity: 0; }
+.fx-h-tag { position: absolute; left: 22px; top: 50%; transform: translateY(-50%); display: grid; font-size: 15.5px; font-weight: 700; color: #fff; letter-spacing: .06em; white-space: nowrap; }
+.fx-h-tag span { grid-area: 1 / 1; transition: opacity .5s; }
+.fx-h-tag .a, .fx-h-row.on .fx-h-tag .b { opacity: 0; }
+.fx-h-row.on .fx-h-tag .a { opacity: 1; }
+.fx-h-row.done .fx-h-bar { box-shadow: 0 12px 28px -10px rgba(91, 77, 240, .7); transition: box-shadow .8s; }
+
+@media (max-width: 900px) {
+  .fx-h-row { grid-template-columns: 1fr; grid-template-areas: "name" "val" "track"; }
+  .fx-h-name { padding-bottom: 0; }
+  .fx-h-track { height: 42px; margin-top: 12px; }
+  .fx-h-was, .fx-h-tag { font-size: 14.5px; }
+  .fx-h-was { right: 16px; gap: .5em; }
+  .fx-h-tag { left: 16px; }
+}
+
+.fxv .fx-alt, .fxv ol, .fxv ul { list-style: none; padding: 0; }
