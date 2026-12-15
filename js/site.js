@@ -178,7 +178,7 @@
 // 4つの仕事の段から相談へ: 空の相談欄に、どの仕事の相談かを書いておく
 (() => {
   const body = document.querySelector('textarea[name=body]'); if (!body) return;
-  document.querySelectorAll('a[data-topic]').forEach(a => a.addEventListener('click', () => { if (!body.value.trim()) body.value = a.dataset.topic + 'について相談したいです。\n'; }));
+  document.querySelectorAll('a[data-topic]').forEach(a => a.addEventListener('click', () => { if (!body.value.trim()) body.value = a.dataset.topic + 'について相談したいです。\n'; const k = ['集める', '伝える', '減らす', '整える'].find((w) => a.dataset.topic.includes(w)); const c = k && document.querySelector(`#form [name=kind][value=${k}]`); if (c) c.checked = true; }));
 })();
 // 打ち合わせメモ: 見えたら一度だけ書き込みが進む
 (() => {

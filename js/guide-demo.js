@@ -42,7 +42,7 @@
   input.addEventListener('focus', stop);
 
   // 見えたら一度だけ: 受付でよく聞かれる言葉を一文字ずつ入れる
-  const demo = '保険証を忘れて自費で払った';
+  const demo = '予約の日を変えたい';
   let timer = null, played = false;
   function stop() { clearTimeout(timer); timer = null; }
   function play() {
