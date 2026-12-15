@@ -582,3 +582,8 @@ form{display:grid;gap:22px}
 @media (max-width:860px){.try-case{grid-template-columns:1fr}.try-case>.try-gd,.try-case>.nd{grid-column:1;grid-row:auto;margin-top:28px}}
 @media (max-width:860px){#ki-title{font-size:min(31px,7.8vw)}}
 @media (max-width:860px){.ny a{grid-template-columns:1fr;grid-template-areas:"q" "a" "ex";padding:18px 0}}
+.mark{flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;letter-spacing:0}
+.mark-name{display:flex;align-items:baseline;gap:6px;font:600 19px/1 var(--latin);letter-spacing:.14em}
+.mark-name small{font:600 13px/1 var(--sans);letter-spacing:.06em}
+.mark-catch{font:500 12px/1.2 var(--sans);letter-spacing:.04em;color:var(--sub);white-space:nowrap}
+@media (max-width:420px){.mark-name{font-size:17px}.mark-catch{font-size:11px}}
