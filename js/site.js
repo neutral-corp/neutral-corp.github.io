@@ -9,12 +9,13 @@
   // the bar appears when the reader scrolls back up (looking for a way to act), so it never sits on headings while reading
   const setDock = () => dock.classList.toggle('show', ctaGone && goingUp && !formIn && !footIn);
   addEventListener('scroll', () => { const y = scrollY; if (Math.abs(y - lastY) > 8) { goingUp = y < lastY; lastY = y; setDock(); } }, { passive: true });
-  new IntersectionObserver(([e]) => top.classList.toggle('solid', !e.isIntersecting), { rootMargin: '-72px 0px 0px' }).observe(hero);
-  new IntersectionObserver(([e]) => { ctaGone = !e.isIntersecting && e.boundingClientRect.top < 0; setDock(); }).observe(cta);
+  const watch = (el, fn, o) => el && new IntersectionObserver(fn, o).observe(el);
+  if (hero) watch(hero, ([e]) => top.classList.toggle('solid', !e.isIntersecting), { rootMargin: '-72px 0px 0px' }); else top.classList.add('solid');
+  watch(cta, ([e]) => { ctaGone = !e.isIntersecting && e.boundingClientRect.top < 0; setDock(); });
   const foot = $('#company');
   let footIn = false;
-  new IntersectionObserver(([e]) => { formIn = e.isIntersecting; setDock(); }).observe(contact);
-  new IntersectionObserver(([e]) => { footIn = e.isIntersecting; setDock(); }).observe(foot);
+  watch(contact, ([e]) => { formIn = e.isIntersecting; setDock(); });
+  watch(foot, ([e]) => { footIn = e.isIntersecting; setDock(); });
   // hide the bar while another consult button is already on screen, so it never covers it
   const inline = new Set();
   const seen = new IntersectionObserver((es) => { es.forEach((e) => e.isIntersecting ? inline.add(e.target) : inline.delete(e.target)); dock.classList.toggle('near', inline.size > 0); });
@@ -43,6 +44,7 @@
 
   // 伝える: play only while visible
   const tv = $('#tv'), btn = $('#tv-btn');
+  if (tv) {
   let userPaused = still;
   const label = () => { btn.textContent = tv.paused ? '再生' : '一時停止'; btn.setAttribute('aria-pressed', String(tv.paused)); };
   btn.addEventListener('click', () => { userPaused = !tv.paused; tv.paused ? tv.play() : tv.pause(); });
@@ -51,6 +53,7 @@
     if (e.isIntersecting && !userPaused) { tv.preload = 'auto'; tv.play().catch(() => {}); } else if (!e.isIntersecting) tv.pause();
   }, { threshold: 0.35 }).observe(tv);
   label();
+  }
 
   once($('#merge'), (el) => el.classList.add('play'));
   once($('.index'), (el) => {
@@ -112,7 +115,7 @@
 
   // 相談フォーム: /api/contact に送り、Worker がメールで届ける
   const form = $('#form'), err = $('#form-err'), sent = $('#form-sent');
-  form.addEventListener('submit', (ev) => {
+  if (form) form.addEventListener('submit', (ev) => {
     ev.preventDefault();
     const kinds = form.querySelector('.kinds'), el = form.elements;
     const checks = [
@@ -195,4 +198,10 @@
   const open = () => { const pan = dlg.querySelector(".mrep-pan"); if (!pan.firstChild) pan.append(fig.cloneNode(true)); dlg.showModal(); };
   document.querySelector('.mrep-open').addEventListener('click', open);
   fig.addEventListener('click', () => { if (matchMedia('(max-width:860px)').matches) open(); });
+})();
+// 選ばれる理由の映像: 見えている間だけ再生(動きを減らす設定なら止めたまま)
+(() => {
+  const v = document.querySelector('video.why-photo');
+  if (!v || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  new IntersectionObserver(([e]) => { if (e.isIntersecting) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); }, { threshold: 0.3 }).observe(v);
 })();
