@@ -141,10 +141,10 @@
   });
 })();
 
-// 診断: 一日の分 × 任せられる割合 × 22日 (rates are rough examples)
+// 診断: v6 と同じ計算。1日の分の合計 × 仕組みに任せる割合(初期30%は仮定) × 22日 ÷ 60
 (() => {
   const box = document.getElementById('shindan'); if (!box) return;
-  const R = [.6, .7, .8, .5, .5, .4], lis = [...box.querySelectorAll('.sim-list li')], bars = [...box.querySelectorAll('.sim-bar i')];
+  const rate = document.getElementById('sim-rate'), rateOut = document.getElementById('sim-rate-value'), lis = [...box.querySelectorAll('.sim-list li')], bars = [...box.querySelectorAll('.sim-bar i')];
   const H = document.getElementById('sim-h'), D = document.getElementById('sim-d');
   let shown = 0, raf;
   const calc = () => {
@@ -152,11 +152,12 @@
     lis.forEach((li, i) => {
       const on = li.querySelector('[type=checkbox]').checked, r = li.querySelector('[type=range]'), v = +r.value;
       li.classList.toggle('off', !on); r.disabled = !on; li.querySelector('output').textContent = v + '分';
-      const m = on ? v * R[i] * 22 / 60 : 0; tot += m; bars[i].style.flexGrow = m;
+      const m = on ? v * (+rate.value / 100) * 22 / 60 : 0; tot += m; bars[i].style.flexGrow = m;
     });
-    const from = shown, to = Math.round(tot), t0 = performance.now(); cancelAnimationFrame(raf);
-    const step = now => { const k = Math.min(1, (now - t0) / 500); shown = Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3))); H.textContent = shown; if (k < 1) raf = requestAnimationFrame(step); };
-    raf = requestAnimationFrame(step); D.textContent = Math.round(tot * 12 / 8);
+    rateOut.textContent = rate.value + '%';
+    const from = shown, to = tot, t0 = performance.now(); cancelAnimationFrame(raf);
+    const step = now => { const k = Math.min(1, (now - t0) / 500); shown = from + (to - from) * (1 - Math.pow(1 - k, 3)); H.textContent = shown.toFixed(1); if (k < 1) raf = requestAnimationFrame(step); };
+    raf = requestAnimationFrame(step); D.textContent = (tot * 12 / 8).toFixed(1);
   };
   box.addEventListener('input', calc); calc();
   // 結果をもとに相談する: 選んだ仕事と目安の時間を、空の相談欄に書き込んでおく

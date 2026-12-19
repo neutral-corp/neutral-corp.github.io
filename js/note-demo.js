@@ -8,7 +8,7 @@ window.NoteDemo = (() => {
     const paper = $('.nd-paper'), img = paper.querySelector('img'), scan = $('.nd-scan'), wash = $('.nd-wash');
     const btn = $('.nd-run'), input = $('.nd-search input'), claim = $('.nd-claim');
     const items = [...box.querySelectorAll('[data-nd]')].filter((e) => e.dataset.y); // y = 画像の高さに対する位置(0-1)と高さ
-    const hits = [...box.querySelectorAll('[data-t]')];
+    const hits = [...box.querySelectorAll('[data-t],.nd-man h4,.nd-man .nd-warn,.nd-man .nd-head,.nd-man li')];
     hits.forEach((e) => (e.dataset.orig = e.textContent));
     let timers = [], anims = [], ghosts = [], running = false;
 
@@ -32,7 +32,7 @@ window.NoteDemo = (() => {
       box.classList.remove('is-pre');
       box.querySelectorAll('[data-nd]').forEach((e) => e.classList.add('in'));
       scan.style.opacity = 0; wash.style.height = '0';
-      input.value = '支払い'; highlight('支払い');
+      input.value = '返金'; highlight('返金');
     }
     function reset() {
       clear(); box.classList.add('is-pre'); box.classList.remove('is-run');
@@ -92,21 +92,21 @@ window.NoteDemo = (() => {
       items.forEach((it) => later(() => ghost(it, W, H), (parseFloat(it.dataset.y) * SCAN)));
       later(() => { scan.style.opacity = 0; wash.style.height = '0'; anims.forEach((a) => a.cancel()); anims = []; }, SCAN + 200);
       // 最後に検索
-      const q = '支払い', t0 = SCAN + 900;
+      const q = '返金', t0 = SCAN + 900;
       [...q].forEach((_, i) => later(() => { input.value = q.slice(0, i + 1); }, t0 + i * 170));
       later(() => highlight(q), t0 + q.length * 170 + 150);
       later(() => { claim.classList.add('in'); running = false; btn.disabled = false; btn.textContent = 'もう一度見る'; }, t0 + q.length * 170 + 500);
     }
 
     btn.addEventListener('click', play);
-    input.addEventListener('input', () => { if (!running) highlight(input.value); });
+    input.addEventListener('input', () => { const value=input.value;if (running || box.classList.contains('is-pre')) {done();input.value=value;}highlight(value); });
 
     if (reduce) { done(); return; }
     reset();
     let seen = false;
     new IntersectionObserver(([e], io) => {
       if (e.isIntersecting && !seen) { seen = true; io.disconnect(); later(() => { if (!running && box.classList.contains('is-pre')) play(); }, 1200); }
-    }, { threshold: 0.45 }).observe(box);
+    }, { threshold: 0.30 }).observe(box);
   }
   return { init };
 })();

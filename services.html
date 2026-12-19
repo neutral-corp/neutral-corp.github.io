@@ -11,8 +11,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600&display=swap">
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@500,600&display=swap">
-<link rel="stylesheet" href="css/site.css?v=20261219b">
-<link rel="stylesheet" href="css/phone-demo.css">
+<link rel="stylesheet" href="css/site.css?v=20261219g">
+<link rel="stylesheet" href="css/v6-parts.css?v=20261219f">
+<link rel="stylesheet" href="css/aoba-demo.css?v=20261219e">
 <link rel="stylesheet" href="css/note-demo.css">
 <link rel="stylesheet" href="css/order-demo.css">
 <link rel="stylesheet" href="css/fx-ops.css">
@@ -65,46 +66,32 @@
       </dl>
       <p class="note">予約の<wbr>画面は、<wbr>架空の<wbr>クリニックでの<wbr>例です。</p>
     </div>
-    <figure class="demo" id="book" aria-label="架空のクリニックでの予約の流れの例。予約する側の画面と、受付の一覧が連動する" style="margin:0">
-      <div class="phone" aria-hidden="true">
-        <div class="screen on">
-          <p class="h4">初めての<wbr>方へ</p>
-          <div class="row">対象<b>肩・<wbr>腰の<wbr>痛み</b></div>
-          <div class="row">当日の<wbr>流れ<b>受付から<wbr>診察まで<wbr>約40分</b></div>
-          <div class="row">持ち物<b>保険証・<wbr>お薬手帳</b></div>
-          <div class="row">駐車場<b>2台あり</b></div>
-          <div class="row">お支払い<b>現金・<wbr>カード</b></div>
-          <span class="go">予約へ<wbr>進む</span>
-        </div>
-        <div class="screen">
-          <p class="h4">日時を<wbr>選ぶ</p>
-          <div class="chips"><span>9 火</span><span class="pick">10 水</span><span>11 木</span><span>12 金</span></div>
-          <div class="chips"><span>9:30</span><span class="pick">10:30</span><span>11:00</span></div>
-          <div class="row">気になる<wbr>所<b>肩</b></div>
-          <span class="go">この<wbr>内容で<wbr>予約する</span>
-        </div>
-        <div class="screen">
-          <div class="ok">✓</div>
-          <p class="h4">予約を<wbr>受け付けました</p>
-          <div class="row">日時<b>12月10日 10:30</b></div>
-          <div class="row">持ち物<b>保険証・<wbr>お薬手帳</b></div>
-          <div class="row">到着<b>10分前に<wbr>受付へ</b></div>
-        </div>
-      </div>
-      <div class="desk" aria-hidden="true">
-        <p class="h4">受付の<wbr>一覧　12月10日</p>
-        <div class="slot"><b>9:30</b>再診</div>
-        <div class="slot" id="slot-new"><b>10:30</b>初診・<wbr>問診入力済み<em>新着</em></div>
-        <div class="slot"><b>11:00</b>再診</div>
-        <div class="slot"><b>14:00</b>再診</div>
-      </div>
-    </figure>
+    <div class="v6x"><div class="carry-reserve" id="reserve-flow"><p class="carry-muted">架空の<wbr>クリニックの<wbr>操作例　実際の<wbr>予約は<wbr>行いません</p><div class="carry-reserve-grid">
+  <div><b>予約する<wbr>方の<wbr>画面</b><p id="book-screen" aria-live="polite">初診の<wbr>ご案内　保険証と<wbr>お薬手帳を<wbr>ご持参ください</p><button type="button" id="book-next">日時を<wbr>選ぶ</button><button type="button" id="book-reset" hidden>最初から<wbr>試す</button></div>
+  <div><b>受付の<wbr>一覧</b><ul><li>9:30　再診</li><li id="book-entry" hidden>10:30　初診</li><li>11:00　再診</li></ul></div>
+ </div></div></div>
   </div>
-  <div class="wrap pd-wrap">
-    <h3 class="h3">電話が<wbr>多くて<br>受付の<wbr>手が<wbr>止まる</h3>
-    <p class="pd-lede">レッスンが<wbr>始まる<wbr>5分前、<wbr>受付には<wbr>初めての<wbr>お客さまが<wbr>並んでいます。そこへまた<wbr>電話が<wbr>鳴りました。よくかかってくる<wbr>電話を<wbr>選ぶと、<wbr>サイトでどう<wbr>答えられるかが<wbr>変わります。</p>
-    <div class="pd"></div>
-  </div>
+  <div class="aoba-demo"><svg style="position:absolute;width:0;height:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><symbol id="arr" viewBox="0 0 24 24"><path d="M3 12H21M14 5l7 7-7 7" stroke="currentColor" stroke-width="1.45" fill="none"/></symbol></svg><div id="example" class="section"><div class="frame grid">
+
+<article><h2>電話が<wbr>多くて<br>受付の<wbr>手が<wbr>止まる</h2>
+<p class="desc">ピラティスの<wbr>レッスンが<wbr>始まる<wbr>5分前。<br>受付には、<wbr>初めての<wbr>お客さまが<wbr>並んでいます。<br>そこへ、<wbr>また<wbr>電話が<wbr>鳴りました。</p>
+<p class="ask">よくかかってくるのは、<wbr>どの<wbr>電話？</p>
+<div class="choices" role="group" aria-label="電話の内容を選ぶ">
+<button class="choice" aria-pressed="true">タオルは<wbr>借りられますか？<svg><use href="#arr"/></svg></button>
+<button class="choice" aria-pressed="false">東口から、<wbr>どう<wbr>行けばいいですか？<svg><use href="#arr"/></svg></button>
+<button class="choice" aria-pressed="false">予約の<wbr>日を<wbr>変えられますか？<svg><use href="#arr"/></svg></button>
+</div><p class="note">電話の<wbr>内容を<wbr>選ぶと、<wbr>提案が<wbr>変わります。<br>架空の<wbr>スタジオでの<wbr>相談例です。</p></article>
+<figure><div class="stage"></div><figcaption aria-live="polite"><h3></h3><p></p></figcaption></figure>
+</div>
+<template id="aoba-web"><div class="aoba"><div class="studioPhoto"><img src="img/aoba/studio.jpg" alt="窓から光の差し込むピラティススタジオ"><div class="studioName"><b>AOBA</b>ピラティス体験レッスン</div></div>
+<div class="versions">
+<div class="oldBooking"><strong>変更前</strong><p>別の<wbr>ページで<wbr>探す</p><div class="bring"><div>体験レッスン　60分</div><span>初めての<wbr>方限定</span></div><div class="mockReserve">体験を<wbr>予約する</div><div class="elsewhere">よくある<wbr>質問　↗</div></div>
+<div class="newBooking"><strong>変更後</strong><p>予約画面でわかる</p><div class="bring"><div>体験レッスン　60分</div><span>初めての<wbr>方限定</span></div><div class="towel"><b>タオルを<wbr>ご持参ください</b><span>貸し出しは<wbr>ありません</span></div><div class="mockReserve">体験を<wbr>予約する</div></div>
+</div></div></template>
+<template id="aoba-video"><button class="film movie" aria-pressed="false" aria-label="道案内の映像を停止"><canvas></canvas><img src="img/aoba/door.jpg" alt="木の扉と白い壁のスタジオ"><span>駅 東口</span><span>AOBA</span><strong>東口から<wbr>スタジオへ</strong><i></i><em>Ⅱ</em></button></template>
+<template id="aoba-calendar"><div class="reserve"><img src="img/aoba/calendar.jpg" alt=""><div class="cal"><div class="calhead">予約日の<wbr>変更<small>体験レッスン</small></div><small>現在の<wbr>予約　6月10日　10時</small><div class="slots"></div>
+<button id="confirm">この<wbr>日時に<wbr>変更する</button></div></div></template>
+</div></div>
   <div class="wrap svc-cta"><a class="btn ghost" href="index.html#contact" data-topic="Webサイト・予約（集める）">集めるについて<wbr>相談する</a></div>
 </section>
 <section class="sec" id="tsutaeru" aria-labelledby="t-title" style="--c:#F2B65A">
@@ -179,7 +166,7 @@
   <div class="wrap sim">
     <div class="sim-in">
       <h2 class="h2" id="sim-title">減らせる<wbr>時間を<br>先に<wbr>確かめる</h2>
-      <p class="lede">いま<wbr>受付や<wbr>事務でかかっている<wbr>時間を、<wbr>一日あたりの<wbr>分で<wbr>動かしてみてください。仕組みに<wbr>任せられる<wbr>分を<wbr>目安で<wbr>出します。</p>
+      <p class="lede">いまの<wbr>所要時間を<wbr>1日あたりの<wbr>分数で<wbr>動かしてください。何割を<wbr>仕組みに<wbr>任せるかを<wbr>変えて、<wbr>月あたりの<wbr>時間を<wbr>試算できます。</p>
       <ul class="sim-list">
         <li style="--c:#E9708F"><label class="sim-on"><input type="checkbox" checked data-i="0"><span>電話での<wbr>予約と<wbr>変更</span></label><input type="range" min="0" max="120" step="5" value="60" data-i="0" aria-label="電話での予約と変更に一日でかける時間（分）"><output>60分</output></li>
         <li style="--c:#F2B65A"><label class="sim-on"><input type="checkbox" checked data-i="1"><span>問診票や<wbr>申込書の<wbr>転記</span></label><input type="range" min="0" max="120" step="5" value="30" data-i="1" aria-label="問診票や申込書の転記に一日でかける時間（分）"><output>30分</output></li>
@@ -187,14 +174,14 @@
         <li style="--c:#4FBF95"><label class="sim-on"><input type="checkbox" checked data-i="3"><span>よくある<wbr>質問への<wbr>返答</span></label><input type="range" min="0" max="120" step="5" value="30" data-i="3" aria-label="よくある質問への返答に一日でかける時間（分）"><output>30分</output></li>
         <li style="--c:#5FA6C4"><label class="sim-on"><input type="checkbox" checked data-i="4"><span>新人への<wbr>同じ<wbr>説明</span></label><input type="range" min="0" max="120" step="5" value="40" data-i="4" aria-label="新人への同じ説明に一日でかける時間（分）"><output>40分</output></li>
         <li style="--c:#6E8BF5"><label class="sim-on"><input type="checkbox" checked data-i="5"><span>申し送りと<wbr>書類づくり</span></label><input type="range" min="0" max="120" step="5" value="30" data-i="5" aria-label="申し送りと書類づくりに一日でかける時間（分）"><output>30分</output></li>
-      </ul>
+      </ul><div class="v6x"><label class="carry-rate"><span>仕組みに<wbr>任せる<wbr>割合</span> <input type="range" id="sim-rate" min="0" max="100" step="5" value="30"> <output id="sim-rate-value">30%</output></label></div>
     </div>
     <div class="sim-out" aria-live="polite">
       <p class="sim-k">ひと<wbr>月に<wbr>減らせる<wbr>時間の<wbr>目安</p>
       <p class="sim-n"><b id="sim-h">0</b><span>時間</span></p>
       <p class="sim-d">一年で<b id="sim-d">0</b>日分の<wbr>仕事にあたります</p>
       <div class="sim-bar" aria-hidden="true"><i style="background:#E9708F"></i><i style="background:#F2B65A"></i><i style="background:#EFA06A"></i><i style="background:#4FBF95"></i><i style="background:#5FA6C4"></i><i style="background:#6E8BF5"></i></div>
-      <p class="sim-note">ひと<wbr>月22日、<wbr>一日8時間で<wbr>計算した<wbr>目安です。実際にどこまで<wbr>減らせるかは、<wbr>最初の<wbr>相談で<wbr>確かめます。いまの<wbr>流れを<wbr>一緒に<wbr>見ます。</p>
+      <p class="sim-note">月22営業日・<wbr>1日8時間で<wbr>計算した<wbr>試算です。初期値の<wbr>30%は<wbr>仮定であり、<wbr>実測した<wbr>削減率では<wbr>ありません。</p>
       <a class="btn" href="index.html#contact">この<wbr>結果をもとに<wbr>相談する</a>
     </div>
   </div>
@@ -457,12 +444,13 @@
 <div class="dock" id="dock"><a class="btn" href="index.html#contact">相談する</a></div>
 
 <script src="js/light.js" defer></script>
-<script src="js/site.js?v=20261219b" defer></script>
+<script src="js/site.js?v=20261219f" defer></script>
+<script src="js/v6-parts.js?v=20261219f" defer></script>
 <script src="js/guide-data.js" defer></script>
 <script src="js/guide-demo.js" defer></script>
 <script src="js/fx-ops.js" defer></script>
-<script src="js/phone-demo.js"></script>
-<script>addEventListener("DOMContentLoaded",()=>PhoneDemo.init(document.querySelector(".pd")))</script>
+<script src="js/three.min.js" defer></script>
+<script src="js/aoba-demo.js?v=20261219c" defer></script>
 <script type="module">
   // the 3D prism (three.js bundled: tools/build-hero.sh) loads only where WebGL works
   const section = document.querySelector('.hero'), probe = document.createElement('canvas');

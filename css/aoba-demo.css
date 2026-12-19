@@ -1,0 +1,230 @@
+/* v6(Codex第3案継承版)demos.html の「電話が多くて受付の手が止まる」に当たる規則を、v6 のページ上で機械的に集めたもの。
+   .aoba-demo の中だけに効く。手で直さず collect_css.js で作り直す */
+/* 今のサイトの同じ名前の指定(.bring .note .film)を、この実演の中では打ち消す。v6 の規則はこの後に続くので v6 の値が勝つ */
+.aoba-demo .bring{margin-top:0;padding:0;gap:normal;font-size:inherit;list-style:none;display:block}
+.aoba-demo .film{margin-top:0}
+.aoba-demo .note{font-size:inherit;color:inherit;line-height:inherit}
+#atsumeru .aoba-demo .note{font-size:13px;color:#191c23;margin-top:16px}
+.aoba-demo{;font-family:"Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;color:rgb(25, 28, 35);line-height:normal}
+.aoba-demo *{box-sizing: border-box;}
+.aoba-demo{--ink:#191c23;--muted:#505662;--hair:#d4d8df;--serif:Ship,"Hiragino Mincho ProN","Yu Mincho",serif;--sans:"Helvetica Neue",Arial,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;--edge:clamp(24px,6.6vw,165px);--blue:#315ac2}
+.aoba-demo h2, .aoba-demo h3, .aoba-demo p, .aoba-demo figure{margin: 0px;}
+.aoba-demo button{font: inherit; color: inherit;}
+.aoba-demo button{padding: 0px; background: none; border: 0px; cursor: pointer;}
+.aoba-demo button{touch-action: manipulation;}
+.aoba-demo svg{vertical-align: middle;}
+.aoba-demo button{-webkit-tap-highlight-color: transparent;}
+.aoba-demo .frame{width: min(calc(100% - 2 * var(--edge)),1450px); margin: auto;}
+.aoba-demo .choice svg{width: 19px; height: 19px; transition: transform 0.35s;}
+.aoba-demo h2, .aoba-demo h3{font-family: var(--serif); font-weight: 400; font-synthesis: none;}
+.aoba-demo .section{padding: clamp(95px, 10vw, 180px) 0px; position: relative; isolation: isolate;}
+.aoba-demo .grid{display: grid; grid-template-columns: 43% 50%; gap: 7%; align-items: center;}
+.aoba-demo h2{font-size: clamp(32px, 3.37vw, 60px); line-height: 1.55; letter-spacing: 0.03em; text-wrap: balance;}
+.aoba-demo .desc{font-size: clamp(15px, 1.14vw, 19px); line-height: 2.04; letter-spacing: 0.045em; color: var(--muted); margin: 24px 0px;}
+.aoba-demo .ask{margin-top: 32px; font-size: 15px; letter-spacing: 0.05em; font-weight: 600;}
+.aoba-demo .choices{margin: 17px 0px 0px; border-top: 1px solid var(--hair);}
+.aoba-demo .choice{width: 100%; text-align: left; display: flex; align-items: center; gap: 17px; border-bottom: 1px solid var(--hair); padding: 21px 0px; letter-spacing: 0.04em; font-size: clamp(14px, 1.19vw, 20px); line-height: 1.65;}
+.aoba-demo .choice::before{content: ""; width: 13px; height: 13px; border: 1px solid rgb(165, 170, 179); border-radius: 50%; flex-shrink: 0;}
+.aoba-demo .choice svg{margin-left: auto; flex-shrink: 0; color: rgb(114, 124, 136);}
+.aoba-demo .choice:hover, .aoba-demo .choice[aria-pressed="true"], .aoba-demo .choice[aria-pressed="true"] svg{color: var(--blue);}
+.aoba-demo .choice[aria-pressed="true"]::before{background: currentcolor; border-color: currentcolor; box-shadow: white 0px 0px 0px 3px inset;}
+.aoba-demo .choice:hover svg{transform: translateX(4px);}
+.aoba-demo .stage{width: 100%; min-width: 0px; --light: #d3dff7; --tint: #f2f6fc; background: linear-gradient(137deg,var(--tint),white 33%,var(--light) 88%,var(--tint)); position: relative; isolation: isolate; display: grid; place-items: center; overflow: clip; aspect-ratio: 1.36 / 1; min-height: 335px;}
+.aoba-demo .stage::before{position: absolute; inset: 0px; content: ""; background: linear-gradient(122deg, transparent 36%, rgba(255, 255, 255, 0.686) 49%, transparent 50%, rgba(255, 255, 255, 0.6) 58%, transparent 77%); animation: 9s ease-in-out 0s infinite alternate none running cast; z-index: -1;}
+.aoba-demo figure figcaption{margin: 24px auto 0px;}
+.aoba-demo h3{text-wrap: balance; font-size: clamp(23px, 2vw, 34px); line-height: 1.6; letter-spacing: 0.02em;}
+.aoba-demo figcaption p{font-size: 15px; letter-spacing: 0.03em; line-height: 1.95; color: var(--muted); margin-top: 9px;}
+.aoba-demo .note{font-size: 12px; line-height: 1.9; opacity: 0.8; margin-top: 16px;}
+.aoba-demo .reveal{transition: opacity 0.75s, transform 0.9s cubic-bezier(0.2, 0.7, 0.3, 1);}
+@media (max-width: 1040px){.aoba-demo{--edge:5vw}}
+@media (max-width: 1040px){.aoba-demo .grid{grid-template-columns: 44% 51%; gap: 5%;}}
+@media (max-width: 850px){.aoba-demo{--edge:7vw}}
+@media (max-width: 850px){.aoba-demo .grid{display: flex; flex-direction: column; align-items: stretch; gap: 40px;}}
+@media (max-width: 850px){.aoba-demo .frame{max-width: 650px;}}
+@media (max-width: 850px){.aoba-demo .section{padding: 78px 0px;}}
+@media (max-width: 850px){.aoba-demo h2{font-size: clamp(29px, 6.9vw, 44px);}}
+@media (max-width: 850px){.aoba-demo .stage{min-height: 290px;}}
+@media (max-width: 480px){.aoba-demo .choice{gap: 11px; font-size: 14px; padding: 18px 0px;}}
+@media (max-width: 480px){.aoba-demo .choice svg{width: 16px;}}
+@media (max-width: 480px){.aoba-demo .stage{min-height: 264px;}}
+@media (max-width: 365px){.aoba-demo .choice svg{display: none;}}
+@media (prefers-reduced-motion: reduce){.aoba-demo *, .aoba-demo ::before, .aoba-demo ::after{transition: none !important; animation: auto ease 0s 1 normal none running none !important;}}
+@media (min-width: 851px) and (max-width: 1020px){.aoba-demo .stage{min-height: 350px;}}
+@media (min-width: 851px) and (max-width: 1020px){.aoba-demo h2{font-size: 3.4vw;}}
+@media (max-width: 850px){.aoba-demo .stage{min-height: 320px; aspect-ratio: auto; padding: 20px 0px;}}
+@media (max-width: 850px){.aoba-demo .grid{gap: 25px;}}
+@media (max-width: 480px){.aoba-demo .stage{min-height: 286px; aspect-ratio: auto;}}
+@media (max-width: 480px){.aoba-demo h2{font-size: 7.3vw;}}
+@media (max-width: 365px){.aoba-demo .stage{min-height: 250px; padding: 16px 0px;}}
+.aoba-demo{--mincho:"Hiragino Mincho ProN","Yu Mincho",serif;--sub:#495063;--ease:cubic-bezier(.2,.7,.2,1)}
+.aoba-demo #example{padding: clamp(88px, 8.5vw, 180px) 0px;}
+.aoba-demo #example > .grid{width: min(calc(100% - var(--edge)),1750px); margin: 0 0 0 max(var(--edge),calc((100% - 1750px)/2)); grid-template-columns: 36% 58%; gap: 6%;}
+.aoba-demo #example h2{font-size: clamp(31px, 3.28vw, 66px);}
+.aoba-demo .choice{padding: 19px 0px; font-size: clamp(13px, 1.14vw, 22px); gap: 12px;}
+.aoba-demo .choice::before{display: none;}
+.aoba-demo .stage{aspect-ratio: 1.48 / 1; min-height: 333px; overflow: hidden; background: rgb(32, 36, 33); position: relative; padding: 0px; display: block;}
+.aoba-demo .stage::before{display: none;}
+.aoba-demo .stage img{position: absolute; inset: 0px; width: 100%; height: 100%; object-fit: cover; display: block;}
+.aoba-demo figcaption{padding-right: var(--edge); min-height: 120px;}
+.aoba-demo figcaption h3{font-size: clamp(24px, 2.1vw, 42px);}
+@media (max-width: 1050px) and (min-width: 851px){.aoba-demo #example > .grid{grid-template-columns: 39% 57%; gap: 4%;}}
+@media (max-width: 1050px) and (min-width: 851px){.aoba-demo #example h2{font-size: 3.4vw;}}
+@media (max-width: 850px){.aoba-demo #example > .grid{margin: auto; width: 86%; gap: 28px;}}
+@media (max-width: 850px){.aoba-demo #example{padding-block: 68px;}}
+@media (max-width: 850px){.aoba-demo #example h2{font-size: clamp(29px, 7.3vw, 46px);}}
+@media (max-width: 850px){.aoba-demo .choice{font-size: 15px;}}
+@media (max-width: 850px){.aoba-demo .stage{min-height: 0px; aspect-ratio: 1.35 / 1; padding: 0px;}}
+@media (max-width: 850px){.aoba-demo figcaption{padding: 0px; min-height: 0px;}}
+@media (max-width: 550px){.aoba-demo #example .frame.grid{width: 86%;}}
+@media (max-width: 550px){.aoba-demo .choice{font-size: 14px; padding: 16px 0px;}}
+@media (max-width: 550px){.aoba-demo .stage{width: 100vw; max-width: none; margin-left: -7vw; aspect-ratio: 1.12 / 1;}}
+.aoba-demo{--blue:#2857dc;--paperBlue:#f0f5ff}
+.aoba-demo .stage[data-id="0"]{aspect-ratio: auto; min-height: 0px; height: auto; background: white;}
+.aoba-demo #example figure{scroll-margin-top: 24px;}
+.aoba-demo .studioPhoto{position: relative; height: clamp(145px, 15.8vw, 325px); display: flex; align-items: center; padding-left: 7%; isolation: isolate;}
+.aoba-demo .studioPhoto img{z-index: -1; object-position: 50% 15%;}
+.aoba-demo .studioName{color: rgb(35, 63, 102); font: 500 clamp(12px,1.1vw,19px)/2 var(--mincho); letter-spacing: 0.12em;}
+.aoba-demo .studioName b{display: block; font: clamp(28px, 3.2vw, 63px) / 1.45 Georgia, serif; letter-spacing: 0.22em;}
+.aoba-demo .versions{display: grid; grid-template-columns: 1fr 1fr; color: rgb(24, 36, 58); text-align: center; letter-spacing: 0.025em; font-size: clamp(13px, 1.03vw, 20px); line-height: 1.7;}
+.aoba-demo .versions > div{padding: clamp(19px, 2vw, 42px) 8%; background: rgb(246, 247, 249);}
+.aoba-demo .versions strong{font-weight: 500; color: rgb(98, 110, 128); font-size: 0.96em;}
+.aoba-demo .versions p{font-size: 1.28em; font-weight: 600; margin: 3px 0px 16px; letter-spacing: 0.03em;}
+.aoba-demo .versions .newBooking{background: rgb(238, 244, 255);}
+.aoba-demo .newBooking strong, .aoba-demo .newBooking p{color: var(--blue);}
+.aoba-demo .bring{padding: 1em 0px 0.8em; border-top: 1px solid rgba(184, 198, 223, 0.52);}
+.aoba-demo .bring span, .aoba-demo .towel span{display: block; font-size: 0.93em;}
+.aoba-demo .bring span, .aoba-demo .elsewhere{color: rgb(84, 94, 112);}
+.aoba-demo .elsewhere, .aoba-demo .towel{display: flex; flex-direction: column; justify-content: center; min-height: 4.8em;}
+.aoba-demo .towel{background: white; color: rgb(21, 65, 190); margin-bottom: 0.8em;}
+.aoba-demo .elsewhere{margin-top: 0.8em; text-decoration: underline; text-underline-offset: 4px;}
+.aoba-demo .mockReserve{color: rgb(255, 255, 255); background: rgb(37, 69, 107); line-height: 3; letter-spacing: 0.1em;}
+.aoba-demo .stage{background: rgb(228, 238, 255);}
+@media (max-width: 1050px){.aoba-demo .versions > div{padding: 20px 5%;}}
+@media (max-width: 1050px){.aoba-demo #example .desc br{display: none;}}
+@media (max-width: 850px){.aoba-demo .studioPhoto{height: clamp(137px, 34vw, 250px);}}
+@media (max-width: 850px){.aoba-demo .versions > div{padding: 22px 7%;}}
+@media (max-width: 550px){.aoba-demo .versions{font-size: clamp(11px, 3.1vw, 14px); letter-spacing: 0px;}}
+@media (max-width: 550px){.aoba-demo .versions > div{padding: 20px 4%;}}
+@media (max-width: 550px){.aoba-demo .versions p{font-size: 1.13em; margin-bottom: 12px; letter-spacing: 0px;}}
+@media (max-width: 550px){.aoba-demo #example figcaption h3{font-size: 5.4vw;}}
+.aoba-demo .stage{place-items: normal;}
+.aoba-demo .stage .aoba{width: 100%;}
+.aoba-demo #example{overflow-anchor: none;}
+.aoba-demo #example .ask{margin-top: 1.6em;}
+@media (min-width: 851px){.aoba-demo #example{padding-block: clamp(62px, 6vw, 118px);}}
+@media (min-width: 851px){.aoba-demo #example > .grid{align-items: start;}}
+@media (min-width: 851px){.aoba-demo #example article{padding-top: clamp(4px, 2.1vw, 40px);}}
+@media (min-width: 851px){.aoba-demo .versions > div{padding-block: 1.35em;}}
+@media (min-width: 851px){.aoba-demo .versions p{margin-bottom: 0.7em;}}
+@media (min-width: 851px){.aoba-demo .studioPhoto{height: clamp(131px, 14.5vw, 290px);}}
+@media (min-width: 851px){.aoba-demo .studioPhoto img{object-position: 50% 6%;}}
+.aoba-demo{--review-blue:#243ba6;--review-muted:#545863;--review-rule:#dce0e7;--review-wash:#f3f5fb}
+.aoba-demo #example .note{font-size: 13px;}
+@media (max-width: 760px){.aoba-demo #example .frame.grid, .aoba-demo #example .frame.grid > *, .aoba-demo #example .stage{min-width: 0px; max-width: 100%;}}
+@media (max-width: 760px){.aoba-demo #example .stage .versions{grid-template-columns: repeat(2, minmax(0px, 1fr)); width: 100%;}}
+@media (max-width: 760px){.aoba-demo #example .stage .versions > *{min-width: 0px; overflow-wrap: anywhere;}}
+.aoba-demo{--nav-ink:#20263b}
+.aoba-demo{--header-height:76px}
+.aoba-demo :is(p, li, dd, figcaption, summary, label):not(.mr-p){line-break: strict; word-break: normal; overflow-wrap: break-word;}
+.aoba-demo :is(h1, h2, h3){line-break: strict; overflow-wrap: break-word;}
+.aoba-demo #example figure{scroll-margin-top: 0px;}
+@media (max-width: 550px){.aoba-demo #example .stage{width: 100%; max-width: 100%; margin-inline: 0px;}}
+@media (max-width: 550px){.aoba-demo #example .stage[data-id="0"]{height: auto;}}
+.aoba-demo .stage[data-id="1"]{--light: #f7dcca; --tint: #faf5ef;}
+.aoba-demo .movie{display: block; width: min(88%, 580px); position: relative; background: rgb(251, 250, 245);}
+.aoba-demo .movie i{position: absolute; background: rgb(35, 69, 86); bottom: 0px; left: 0px; width: 100%; height: 3px; transform-origin: left center; animation: 7s linear 0s infinite normal none running timeline;}
+.aoba-demo .movie em{position: absolute; right: 4%; top: 6%; background: rgba(255, 255, 255, 0.875); display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; font: 14px Arial;}
+.aoba-demo .stage .film{position: absolute; inset: 0px; width: 100%; height: 100%; overflow: hidden; animation: 0.85s ease 0s 1 normal both running expose; color: white;}
+.aoba-demo .stage img, .aoba-demo .stage canvas{position: absolute; inset: 0px; width: 100%; height: 100%; object-fit: cover; display: block;}
+.aoba-demo .film::after{content: ""; position: absolute; inset: 0px; background: linear-gradient(90deg, rgba(16, 9, 0, 0.69), transparent 68%); pointer-events: none;}
+.aoba-demo .stage .film{background: rgb(235, 230, 221);}
+.aoba-demo .film img{object-position: 82% center; opacity: 0;}
+.aoba-demo .film::after{background: linear-gradient(0deg, rgba(8, 15, 20, 0.96), rgba(8, 18, 28, 0.79) 9%, transparent 31%);}
+.aoba-demo .film strong, .aoba-demo .film em, .aoba-demo .film span, .aoba-demo .film i{position: absolute; z-index: 3;}
+.aoba-demo .film strong{bottom: 6%; left: 5%; max-width: 78%; font-weight: 500; font-size: clamp(14px, 1.3vw, 24px); line-height: 1.65; text-align: left; letter-spacing: 0.055em;}
+.aoba-demo .film span{color: rgb(255, 255, 255); background: rgba(22, 36, 41, 0.91); border-radius: 3px; font-size: 13px; letter-spacing: 0.1em; padding: 6px 11px; transform: translate(-50%, -100%); opacity: 0;}
+.aoba-demo .film span::after{content: ""; position: absolute; bottom: -5px; left: calc(50% - 5px); border-top: 6px solid rgba(22, 36, 41, 0.91); border-inline: 5px solid transparent;}
+.aoba-demo .film em{bottom: 5%; right: 5%; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.6); font: 15px Arial;}
+.aoba-demo .film i{bottom: 0px; left: 0px; width: 100%; height: 3px; transform-origin: left center; background: rgb(255, 202, 134);}
+@media (max-width: 550px){.aoba-demo .film strong{font-size: 13px; max-width: 73%;}}
+@media (max-width: 550px){.aoba-demo .film span{font-size: 11px;}}
+.aoba-demo .film em{top: auto; background: rgba(23, 38, 51, 0.533); color: white;}
+.aoba-demo .film i{animation: auto ease 0s 1 normal none running none;}
+.aoba-demo .film span{white-space: nowrap;}
+@media (prefers-reduced-motion: reduce){.aoba-demo .stage .film{animation: auto ease 0s 1 normal none running none;}}
+.aoba-demo .stage, .aoba-demo .stage .film{background: rgb(228, 238, 255);}
+.aoba-demo .film i{background: rgb(86, 137, 255);}
+@media (prefers-reduced-motion: reduce){.aoba-demo .movie i{animation: auto ease 0s 1 normal none running none;}}
+@media (max-width: 850px){.aoba-demo #example .stage[data-id="1"]{width: 100%; max-width: 100%; margin-inline: 0px; aspect-ratio: 1.35 / 1;}}
+@media (max-width: 850px){.aoba-demo #example .stage[data-id="1"] canvas{object-fit: fill;}}
+@media (max-width: 850px){.aoba-demo #example .film span{transform: translate(-50%, calc(-100% - 5px)); pointer-events: none;}}
+.aoba-demo .stage[data-id="2"]{--light: #c6e7e3; --tint: #f3fbf9;}
+.aoba-demo .calhead{display: flex; align-items: center; justify-content: space-between; font-size: 13px; letter-spacing: 0.08em; padding: 14px 6%; font-weight: 600; color: rgb(35, 69, 85);}
+.aoba-demo .cal{padding: 5%;}
+.aoba-demo .calhead{padding: 0px 0px 15px; font-size: 16px;}
+.aoba-demo .cal small{font-size: 12px; letter-spacing: 0.05em; color: rgb(80, 98, 105);}
+.aoba-demo .slots{display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 18px 0px;}
+.aoba-demo .slots button{border: 1px solid rgb(183, 201, 207); border-radius: 6px; padding: 10px 0px; color: rgb(40, 82, 91); font-size: 14px; line-height: 1.75;}
+.aoba-demo .slots button[aria-pressed="true"]{background: rgb(238, 250, 248); border-color: rgb(26, 113, 103); color: rgb(19, 89, 79);}
+.aoba-demo #confirm{padding: 12px; background: rgb(24, 95, 91); color: white; border-radius: 6px; width: 100%; font-size: 14px;}
+@media (max-width: 480px){.aoba-demo .cal small{font-size: 11px;}}
+@media (max-width: 480px){.aoba-demo .calhead{font-size: 14px;}}
+.aoba-demo .stage .reserve{position: absolute; inset: 0px; width: 100%; height: 100%; overflow: hidden; animation: 0.85s ease 0s 1 normal both running expose; color: white;}
+.aoba-demo .reserve img{object-position: 70% 50%;}
+.aoba-demo .cal{position: absolute; left: 6%; width: 53%; max-width: 470px; color: white; border: 1px solid rgba(255, 255, 255, 0.22); top: 50%; transform: translateY(-50%); padding: 4%; background: rgba(16, 41, 40, 0.565); backdrop-filter: blur(24px); border-radius: 8px; box-shadow: rgba(0, 0, 0, 0.4) 0px 24px 36px -24px;}
+.aoba-demo .calhead{font-family: var(--mincho); color: rgb(255, 255, 255); font-size: clamp(17px, 1.42vw, 27px); font-weight: 400;}
+.aoba-demo .cal small{color: rgb(230, 238, 236);}
+.aoba-demo .slots button{color: white; border-color: rgba(230, 238, 236, 0.4); font-size: 13px;}
+.aoba-demo #confirm{background: rgb(249, 248, 239); color: rgb(28, 62, 57);}
+@media (max-width: 1050px) and (min-width: 851px){.aoba-demo .cal{width: 64%;}}
+@media (max-width: 550px){.aoba-demo .cal{width: 78%; left: 7%; padding: 6%; top: 56%;}}
+@media (max-width: 550px){.aoba-demo .calhead{font-size: 18px;}}
+@media (max-width: 365px){.aoba-demo .cal .slots{margin: 10px 0px;}}
+@media (max-width: 365px){.aoba-demo .cal .slots button{padding: 6px 0px;}}
+@media (max-width: 365px){.aoba-demo .cal .calhead{padding-bottom: 8px;}}
+@media (prefers-reduced-motion: reduce){.aoba-demo .stage .reserve{animation: auto ease 0s 1 normal none running none;}}
+.aoba-demo .stage, .aoba-demo .stage .reserve{background: rgb(228, 238, 255);}
+.aoba-demo .reserve img{opacity: 0.62; filter: grayscale(1); mix-blend-mode: screen;}
+.aoba-demo .reserve::before{content: ""; position: absolute; inset: 0px; background: linear-gradient(115deg, rgb(234, 240, 255), rgb(129, 166, 211));}
+.aoba-demo .reserve .cal{background: rgba(255, 255, 255, 0.94); border: 1px solid white; color: var(--ink); box-shadow: rgba(32, 56, 118, 0.094) 0px 20px 46px; top: 50%;}
+.aoba-demo .calhead{color: rgb(32, 54, 90);}
+.aoba-demo .cal small{color: rgb(71, 88, 120);}
+.aoba-demo .slots button{color: rgb(35, 70, 116); border-color: rgb(202, 215, 235);}
+.aoba-demo .slots button[aria-pressed="true"]{color: rgb(20, 68, 191); background: rgb(236, 242, 255); border-color: var(--blue);}
+.aoba-demo #confirm{background: var(--blue); color: white;}
+.aoba-demo .reset{padding: 12px; background: rgb(24, 95, 91); color: white; border-radius: 6px; width: 100%; font-size: 14px;}
+.aoba-demo .result{text-align: center; padding: 16px 0px 22px; font-size: 16px; line-height: 2.15;}
+.aoba-demo .reset{background: rgb(249, 248, 239); color: rgb(28, 62, 57);}
+.aoba-demo .reset{background: var(--blue); color: white;}
+@keyframes enter { 
+  0% { opacity: 0; transform: translateY(19px); filter: blur(6px); }
+  100% { opacity: 1; transform: none; filter: none; }
+}
+@keyframes cast { 
+  0% { transform: translateX(-17%) rotate(-7deg); }
+  100% { transform: translateX(15%) rotate(3deg); }
+}
+@keyframes timeline { 
+  0% { transform: scaleX(0); }
+  100% { transform: scaleX(1); }
+}
+@keyframes light { 
+  100% { transform: translateX(6%) rotate(-7deg); }
+}
+@keyframes word { 
+  0% { opacity: 0; filter: blur(10px); translate: -10px; }
+  100% { opacity: 1; filter: none; translate: 0px; }
+}
+@keyframes expose { 
+  0% { clip-path: inset(0px 0px 0px 15%); opacity: 0.2; }
+  100% { clip-path: inset(0px); opacity: 1; }
+}
+/* 3Dが使えない端末の代わりの案内図(v6 routes.css の規則そのまま) */
+.aoba-demo #example .film .route-sketch{position:absolute;inset:0;width:100%;height:100%;display:block;background:#edf1f7;pointer-events:none}
+.aoba-demo #example .film.map-2d{cursor:default}
+.aoba-demo #example .film.map-2d :is(canvas,img,span,em,i){visibility:hidden}
+.aoba-demo #example .film.map-2d strong{z-index:2}
+/* できることのページの段の中に収める: v6 では1ページ全体の段だったため、外側の余白と幅だけ外す */
+.aoba-demo{max-width:1240px;margin:clamp(56px,7vw,96px) auto 0;padding-inline:var(--pad,24px)}
+.aoba-demo #example{padding:0}
+.aoba-demo #example>.grid,.aoba-demo #example .frame.grid{width:100%;margin:0}

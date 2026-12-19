@@ -11,10 +11,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600&display=swap">
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@500,600&display=swap">
-<link rel="stylesheet" href="css/site.css?v=20261219b">
+<link rel="stylesheet" href="css/site.css?v=20261219g">
 <link rel="stylesheet" href="css/hero-prism.css">
 <link rel="stylesheet" href="css/note-demo.css">
-<link rel="stylesheet" href="css/order-demo.css">
+<link rel="stylesheet" href="css/v6-parts.css?v=20261219f">
 <link rel="stylesheet" href="css/fx-ops.css">
 <link rel="stylesheet" href="css/report.css">
 <script>document.documentElement.classList.add('js')</script>
@@ -94,15 +94,47 @@
       <p class="try-note">実際の<wbr>ガイドから<wbr>8つの<wbr>手順を<wbr>抜き出しています。病院名と<wbr>製品名は<wbr>伏せています。</p>
     </div>
     <div class="try-case">
-      <h3 class="h3">注文が<wbr>届くたびに<br>同じ<wbr>数字を<wbr>打ち直す</h3>
-      <p>FAXや<wbr>メールで<wbr>届いた<wbr>注文を、<wbr>Excelと<wbr>基幹の<wbr>表に<wbr>毎回打ち直していませんか。受付の<wbr>画面ひとつに<wbr>入れれば、<wbr>見積書、<wbr>受注表、<wbr>出荷の<wbr>指示まで<wbr>同じ<wbr>内容が<wbr>流れる<wbr>形にできます。卸や<wbr>製造の<wbr>会社の<wbr>事務で、<wbr>よくある<wbr>手間です。</p>
-      <div class="od"></div>
+      <h3 class="h3">見積書をつくるたび<br>住所を<wbr>コピーしている</h3>
+      <p>Excelの<wbr>台帳を<wbr>開いて、<wbr>取引先を<wbr>探して、<wbr>住所を<wbr>コピー。見積書に<wbr>戻って、<wbr>貼り付ける。先月と<wbr>同じ<wbr>取引先でも、<wbr>毎回この<wbr>繰り返しです。</p>
+      <p>台帳をそのまま<wbr>使い、<wbr>会社名を<wbr>選ぶと<wbr>見積書に<wbr>住所が<wbr>入るようにする<wbr>例です。見積書の<wbr>書式は<wbr>変えず、<wbr>コピーして<wbr>貼り付ける<wbr>工程だけを<wbr>減らします。</p>
+      <div class="v6x"><div class="carry-cost"><b>既存の<wbr>Excelで<wbr>済むこと</b><span>取引先台帳から<wbr>住所を<wbr>自動で<wbr>入れる</span><b>新しくつくる<wbr>こと</b><span>金額を<wbr>変えたときに<wbr>承認担当へ<wbr>知らせる</span><b>後回しにできる<wbr>こと</b><span>いま<wbr>困っていない<wbr>見積書の<wbr>デザイン刷新</span></div></div>
+      <div class="v6x try-side"><div class="sheetDemo">
+<p>取引先を<wbr>選ぶと、<wbr>見積書の「会社名と<wbr>住所」<wbr>が<wbr>変わります。</p>
+<div class="ledger" role="group" aria-label="取引先台帳">
+<button aria-pressed="false"><strong>青葉商店</strong><span>東京都渋谷区神宮前 2-4-1</span></button>
+<button aria-pressed="false"><strong>みなと<wbr>工業</strong><span>神奈川県横浜市中区本町 3-8</span></button>
+<button aria-pressed="false"><strong>桜井印刷</strong><span>東京都豊島区南池袋 1-2-6</span></button>
+</div>
+<div class="estimate"><b>御見積書</b><div role="status" aria-live="polite" aria-atomic="true"><div id="recipient">会社名</div><div id="autoAddr">住所がここに<wbr>入ります</div></div>
+<div class="quoteLine"><span>品名</span><span>数量</span></div>
+<div class="quoteLine"><span>封筒印刷</span><span>500 枚</span></div>
+</div>
+<small>架空の<wbr>取引先を<wbr>使った<wbr>操作例です。</small></div></div>
     </div>
     <div class="try-case">
       <h3 class="h3">ベテランが<br>辞める<wbr>前に</h3>
       <p>受注、<wbr>見積もり、<wbr>在庫の<wbr>確認、<wbr>会計のしめ。担当者の<span class="w">手書き<wbr>ノートは</span>50ページを<wbr>超え、<wbr>順番も<wbr>バラバラで、<wbr>探すだけで<wbr>一苦労です。その<wbr>人が<wbr>休むと<span class="w">仕事が<wbr>止まります。</span>下は、<span class="w">その<wbr>ノートを</span>言葉で<wbr>探せる<wbr>マニュアルにした<wbr>実例です。</p>
       <img class="try-photo" src="img/note-hand.jpg" alt="ノートに手書きで仕事の手順を書き足している手元" width="1200" height="676" loading="lazy" decoding="async">
-      <div class="nd">
+      <p>「青字で<wbr>マイナスの<wbr>金額を<wbr>書く」<wbr>。その<wbr>一行がその<wbr>場で<wbr>見つかれば、<wbr>休みの<wbr>先輩に<wbr>電話を<span class="w">かけずに<wbr>済みます。</span></p>
+      <div class="v6x"><button class="replay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12a8 8 0 1 0 3-6L4 9M4 3v6h6"/></svg>会計の<wbr>アニメーションをもう<wbr>一度</button></div>
+      <div class="v6x try-side"><div class="hn">
+    <div class="hn-beam" aria-hidden="true"></div>
+    <div class="hn-note" aria-hidden="true"><img src="img/hn/n1.jpg" alt=""></div>
+    <div class="hn-note" aria-hidden="true"><img src="img/hn/n2.jpg" alt=""></div>
+    <div class="hn-note" aria-hidden="true"><img src="img/hn/n3.jpg" alt=""></div>
+    <div class="hn-note" aria-hidden="true"><img src="img/hn/n4.jpg" alt=""></div>
+    <div class="hn-note" aria-hidden="true"><img src="img/hn/n5.jpg" alt=""></div>
+    <div class="hn-panel">
+      <div class="hn-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>会計のしめ<wbr>方</div>
+      <ol class="hn-steps">
+        <li><span>黒字と<wbr>赤字を<wbr>足して<b>小計</b>を<wbr>出す</span></li>
+        <li><span>小計から<wbr>スタッフ分と<wbr>戻しを<b>引く</b></span></li>
+        <li><span>残りを<b>合計</b>の<wbr>欄に<wbr>書く</span></li>
+      </ol>
+      <a class="hn-go" href="#manual">実際に<wbr>試す</a>
+    </div>
+  </div></div>
+      <div class="nd nd-wide" id="manual">
   <div class="nd-bar"><span class="nd-name">手書き<wbr>ノートから、<wbr>マニュアルへ</span><button type="button" class="nd-run">マニュアルにする</button></div>
   <div class="nd-body">
     <div class="nd-note"><div class="nd-paper"><img src="img/note/note.jpg" alt="手書きのノート。お会計のしめ方として、お支払い方法と会計ノートの書き方が書かれている" width="1000" height="706"><span class="nd-wash"></span><span class="nd-scan"></span></div></div>
@@ -240,7 +272,7 @@
   <div class="wrap">
     <h2 class="h2" id="q-title">よくある<wbr>質問</h2>
     <div class="faq">
-      <details open><summary>担当者が<wbr>替わったり、<wbr>連絡が<wbr>取れなくなったりしませんか</summary><p>やり<wbr>取りと<wbr>決めた<wbr>ことは<wbr>記録に<wbr>残し、<wbr>担当が<wbr>替わっても<wbr>同じ<wbr>内容で<wbr>進めます。つくったものの<wbr>原稿や<wbr>データは<wbr>お渡しし、<wbr>他の<wbr>会社でも<wbr>引き継げる<wbr>形で<wbr>納めます。</p></details>
+      <details open><summary>担当者が<wbr>替わったり、<wbr>連絡が<wbr>取れなくなったりしませんか</summary><p>相談から<wbr>納品まで、<wbr>代表が<wbr>直接関わります。つくったものの<wbr>原稿や<wbr>データは<wbr>お渡しし、<wbr>他の<wbr>会社でも<wbr>引き継げる<wbr>形で<wbr>納めます。</p></details>
       <details><summary>一つの<wbr>仕事だけ<wbr>頼むことはできますか</summary><p>できます。サイトだけ、<wbr>映像だけ、<wbr>受付の<wbr>仕組みだけでも<wbr>大丈夫です。あとから<wbr>別の<wbr>仕事を<wbr>足すときも、<wbr>これまでの<wbr>経緯をわかったうえで<wbr>進めます。説明し直しは<wbr>要りません。</p></details>
       <details><summary>医療広告の<wbr>決まりには<wbr>配慮してもらえますか</summary><p>医療広告ガイドラインなど、<wbr>医療機関の<wbr>広告に<wbr>関する<wbr>決まりを<wbr>前提に、<wbr>文言と<wbr>見せ<wbr>方を<wbr>考えます。誇大な<wbr>表現や<wbr>他院との<wbr>比較、<wbr>体験談の<wbr>扱いに<wbr>気をつけて<wbr>案を<wbr>出します。最終の<wbr>確認は<wbr>院内で<wbr>行っていただく<wbr>形です。</p></details>
       <details><summary>院内では<wbr>誰が<wbr>何をする<wbr>必要がありますか</summary><p>窓口になる<wbr>方が<wbr>一人いれば<wbr>進められます。お願いするのは、<wbr>現場の<wbr>話を<wbr>聞かせていただく<wbr>こと、<wbr>試作の<wbr>確認、<wbr>公開前の<wbr>最終チェックです。院長先生や<wbr>担当の<wbr>方の<wbr>時間は、<wbr>できるだけ<wbr>短く<wbr>済むように<wbr>組みます。</p></details>
@@ -332,13 +364,14 @@
 
 <script src="js/light.js" defer></script>
 <script src="js/advisor.js" defer></script>
-<script src="js/site.js?v=20261219b" defer></script>
+<script src="js/site.js?v=20261219f" defer></script>
+<script src="js/hero-notes.js?v=20261219f" defer></script>
+<script src="js/v6-parts.js?v=20261219f" defer></script>
 <script src="js/guide-data.js" defer></script>
 <script src="js/guide-demo.js" defer></script>
 <script src="js/hero-prism.js" defer></script>
-<script src="js/order-demo.js"></script>
-<script src="js/note-demo.js" defer></script>
-<script>addEventListener("DOMContentLoaded",()=>{NoteDemo.init(document.querySelector(".nd"));OrderDemo.init(document.querySelector(".od"))})</script>
+<script src="js/note-demo.js?v=20261219f" defer></script>
+<script>addEventListener("DOMContentLoaded",()=>{NoteDemo.init(document.querySelector(".nd"))})</script>
 <script src="js/fx-ops.js" defer></script>
 <script type="module">
   // the 3D prism (three.js bundled: tools/build-hero.sh) loads only where WebGL works

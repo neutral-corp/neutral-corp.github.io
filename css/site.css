@@ -661,3 +661,10 @@ form{display:grid;gap:22px}
 .top .btn{white-space:nowrap;flex-shrink:0}
 /* スマホでは理由の映像を画面の端から端まで広げ、中の文字を少しでも大きく見せる */
 @media (max-width:860px){.why-photo{width:100vw;max-width:none;margin-inline:calc(50% - 50vw);border-radius:0}}
+
+/* v6 の並び: 実演の部品は右の列、ノート検索は下に横いっぱい */
+.try-case>.try-side{grid-column:2;grid-row:1/span 8;align-self:start}
+.try-case>.nd.nd-wide{grid-column:1/-1;grid-row:auto;margin-top:clamp(40px,5vw,72px)}
+@media (max-width:860px){.try-case>.try-side{grid-column:1;grid-row:auto;margin-top:28px}.try-case>.nd.nd-wide{margin-top:28px}}
+/* 事例の列は画面幅に収める(中の部品の最小幅で列が広がらないように) */
+.try-row>.try-case,.try-case>*{min-width:0}
