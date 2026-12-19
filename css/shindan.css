@@ -1,0 +1,68 @@
+/* 悩み診断 */
+.sd{padding:clamp(110px,14vh,150px) var(--pad) clamp(64px,8vw,110px);min-height:calc(100svh - 220px)}
+.sd-in{max-width:720px;margin-inline:auto}
+.nw{white-space:nowrap}
+.sd-prog{height:4px;border-radius:4px;background:var(--mist);overflow:hidden;margin-bottom:clamp(24px,4vw,40px)}
+.sd-prog[hidden]{display:none}
+.sd-prog span{display:block;height:100%;width:0;border-radius:4px;background:linear-gradient(90deg,#E9708F,#F2B65A,#4FBF95,#6E8BF5);transition:width .35s var(--ease)}
+.sd [tabindex="-1"]:focus{outline:none}
+
+.sd-s h1{font-size:clamp(32px,6.4vw,56px);line-height:1.4}
+.sd-lead{margin:24px 0 36px;font-size:clamp(16px,1.3vw,18px);line-height:2;color:var(--sub)}
+.sd-priv{margin-top:28px;font-size:15px;line-height:1.8;color:var(--sub)}
+
+.sd-q h2,.sd-r>h2{font-size:clamp(24px,4.4vw,36px);line-height:1.5}
+.sd-hint{margin-top:10px;font-size:15px;color:var(--sub)}
+.sd-back{display:inline-flex;align-items:center;min-height:44px;margin:0 0 14px -8px;padding:0 8px;border:0;background:none;font:500 15px/1.4 var(--sans);color:var(--sub);cursor:pointer;border-radius:8px}
+.sd-back:hover{color:var(--ink)}
+.sd-opts{display:grid;gap:10px;margin-top:28px}
+.opt{display:block;width:100%;min-height:64px;padding:14px 22px;border:0;border-radius:18px;background:var(--mist);color:var(--ink);font:500 17px/1.6 var(--sans);text-align:left;cursor:pointer;word-break:keep-all;overflow-wrap:anywhere;transition:background .2s,transform .2s,box-shadow .2s}
+.opt:hover{background:#E8EBF0}
+.opt:active{transform:scale(.99)}
+.opt[aria-pressed=true],.opt[aria-current=true]{background:#fff;box-shadow:inset 0 0 0 2px var(--blue)}
+.sd-act{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+
+.in{animation:sdin .38s var(--ease) both}
+.out{opacity:0;transform:translateX(-22px);transition:opacity .17s,transform .17s}
+@keyframes sdin{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+
+.sd-items{list-style:none;margin:clamp(32px,5vw,52px) 0 0;padding:0;display:grid;gap:clamp(44px,6vw,64px)}
+.sd-ord{font-size:15px;color:var(--sub)}
+.sd-verb{display:block;margin:2px 0 6px -.04em;font:500 clamp(44px,9vw,72px)/1.1 var(--mincho);color:color-mix(in srgb,var(--c) 62%,var(--ink))}
+.sd-items h3{font-size:clamp(20px,3.4vw,26px);line-height:1.6}
+.sd-items li>p{margin-top:12px;font-size:16px;line-height:1.95;color:#33373E}
+.sd-items .sd-why{color:var(--ink);font-weight:500}
+.sd-price{list-style:none;margin:16px 0 0;padding:0;font-size:15px;line-height:1.8;color:var(--sub)}
+.sd-links{display:flex;flex-wrap:wrap;gap:4px 20px}
+.sd-links a{display:inline-flex;align-items:center;min-height:44px;font-size:15px;color:var(--blue);text-underline-offset:3px}
+.sd-small{margin-top:clamp(32px,5vw,48px);font-size:15px;color:var(--sub)}
+.sd-nl{margin-top:14px;font-size:16px;line-height:1.95}
+.sd-note{margin-top:14px;font-size:15.5px;line-height:1.95;color:#33373E}
+.sd-r .sd-act{margin-top:36px}
+/* 種類の語は小さく色で、提案の中身を主役に(同じ種類が続いても重く見えないように) */
+.sd-ord{display:inline}
+.sd-verb{display:inline;margin:0 0 0 .6em;font:600 15px/1.4 var(--sans);color:color-mix(in srgb,var(--c) 75%,var(--ink))}
+.sd-items h3{margin-top:8px;font:500 clamp(22px,3.8vw,30px)/1.55 var(--mincho)}
+
+/* PDF保存(印刷)用: A4の1枚に収める */
+.sd-pr{display:none}
+@media print{
+  @page{size:A4;margin:12mm 14mm}
+  html,body{background:#fff}
+  .top,.foot,.sd-back,.sd-act,.sd-links,.sd-priv,.sd-prog{display:none!important}
+  .sd{padding:0;min-height:0}
+  .sd-in{max-width:none}
+  .in{animation:none}
+  .sd-pr{display:block;font-size:10.5pt;line-height:1.7;color:#33373E}
+  .sd-pr-t{font:600 12pt/1.5 var(--sans);color:var(--ink);margin-bottom:4px}
+  .sd-pr ul{list-style:none;margin:0 0 14px;padding:0;columns:2;column-gap:24px}
+  .sd-r>h2{font-size:17pt;line-height:1.45}
+  .sd-items{margin-top:12px;gap:14px}
+  .sd-items li{break-inside:avoid}
+  .sd-items h3{margin-top:2px;font-size:14pt;line-height:1.5}
+  .sd-items li>p,.sd-price,.sd-nl,.sd-note,.sd-small{margin-top:4px;font-size:10pt;line-height:1.7}
+  .sd-ord,.sd-verb{font-size:10pt}
+  .sd-small{margin-top:14px}
+  .sd-pr-f{margin-top:14px;font-size:9.5pt;color:var(--sub)}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}

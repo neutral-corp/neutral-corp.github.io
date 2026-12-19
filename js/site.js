@@ -203,5 +203,20 @@
 (() => {
   const v = document.querySelector('video.why-photo');
   if (!v || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  new IntersectionObserver(([e]) => { if (e.isIntersecting) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); }, { threshold: 0.3 }).observe(v);
+  new IntersectionObserver(([e]) => { if (e.isIntersecting) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); }, { rootMargin: '200px 0px' }).observe(v); // 画面に入る少し前から動かし、待たせない
+})();
+// 悩み診断(shindan.html)の結果を相談フォームに入れる。端末の中(sessionStorage)だけで受け渡し、送信までは外へ出さない
+(() => {
+  const form = document.getElementById('form');
+  let d; try { d = JSON.parse(sessionStorage.getItem('neutral-consult') || 'null'); } catch (e) { d = null; }
+  if (!form || !d || typeof d.text !== 'string') return;
+  sessionStorage.removeItem('neutral-consult');
+  const box = form.querySelector('textarea[name=body]');
+  const kept = box.value.replace(/【悩み診断の結果】[\s\S]*$/, '').trimEnd();
+  box.value = ((kept ? kept + '\n\n' : '') + d.text).slice(0, Number(box.maxLength) > 0 ? box.maxLength : 1500);
+  (Array.isArray(d.kinds) ? d.kinds : []).forEach((k) => { const c = form.querySelector('input[name=kind][value="' + CSS.escape(String(k)) + '"]'); if (c) c.checked = true; });
+  // 画像の読み込みで位置がずれるので、読み込み後にもう一度合わせる
+  const go = () => { box.scrollIntoView({ block: 'center' }); box.focus({ preventScroll: true }); };
+  const run = () => { go(); setTimeout(go, 700); };
+  document.readyState === 'complete' ? run() : addEventListener('load', run);
 })();

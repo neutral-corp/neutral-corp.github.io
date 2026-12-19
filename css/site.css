@@ -657,3 +657,5 @@ form{display:grid;gap:22px}
 .faq details[open] summary::after{transform:rotate(-135deg);margin-top:-2px}
 .faq summary:hover{color:#2350E8}
 .faq details p{margin:0;padding:0 20px 24px;font-size:16px;line-height:1.95;color:#33373E}
+/* 右上の相談ボタンを幅の狭い画面でも1行に */
+.top .btn{white-space:nowrap;flex-shrink:0}
