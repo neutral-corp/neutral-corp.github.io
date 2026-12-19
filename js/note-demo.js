@@ -9,7 +9,7 @@ window.NoteDemo = (() => {
     const btn = $('.nd-run'), input = $('.nd-search input'), claim = $('.nd-claim');
     const items = [...box.querySelectorAll('[data-nd]')].filter((e) => e.dataset.y); // y = 画像の高さに対する位置(0-1)と高さ
     const hits = [...box.querySelectorAll('[data-t],.nd-man h4,.nd-man .nd-warn,.nd-man .nd-head,.nd-man li')];
-    hits.forEach((e) => (e.dataset.orig = e.textContent));
+    hits.forEach((e) => (e.dataset.orig = e.innerHTML)); // 改行の印(<wbr>)ごと覚えておく
     let timers = [], anims = [], ghosts = [], running = false;
 
     const later = (fn, ms) => timers.push(setTimeout(fn, ms));
@@ -20,11 +20,11 @@ window.NoteDemo = (() => {
     function highlight(q) {
       q = q.trim();
       hits.forEach((e) => {
-        const t = e.dataset.orig, i = q ? t.indexOf(q) : -1;
-        e.textContent = '';
-        if (i < 0) { e.textContent = t; return; }
-        const m = document.createElement('mark'); m.className = 'nd-hit'; m.textContent = q;
-        e.append(t.slice(0, i), m, t.slice(i + q.length));
+        const t = e.dataset.orig;
+        // 印(<wbr>)をまたいでも見つけ、印は消さずに光らせる
+        const re = q && new RegExp([...q].map((c) => c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('(?:<wbr>)?'));
+        const safe = q.replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
+        e.innerHTML = re && re.test(t) ? t.replace(re, '<mark class="nd-hit">' + safe + '</mark>') : t;
       });
     }
     function done(final) {

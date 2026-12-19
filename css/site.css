@@ -668,3 +668,10 @@ form{display:grid;gap:22px}
 @media (max-width:860px){.try-case>.try-side{grid-column:1;grid-row:auto;margin-top:28px}.try-case>.nd.nd-wide{margin-top:28px}}
 /* 事例の列は画面幅に収める(中の部品の最小幅で列が広がらないように) */
 .try-row>.try-case,.try-case>*{min-width:0}
+/* 行の終わりに1語だけ残らないように、短い文は行の長さをそろえる */
+p,li,dd,dt,summary,figcaption{text-wrap:pretty}
+h1,h2,h3,h4,.lede,.ny-q,.ny-a,.mark-catch,summary,figcaption{text-wrap:balance}
+.nd-run{white-space:nowrap}
+.gd .gd-empty{word-break:keep-all}
+.fxo-stages span{text-wrap:balance}
+.fxo-stages li b{font-size:clamp(18px,1.72vw,22px)}
