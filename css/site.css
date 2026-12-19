@@ -638,7 +638,7 @@ form{display:grid;gap:22px}
 .pd-lede{margin:16px 0 28px;max-width:40em;font-size:clamp(16px,1.2vw,17px);line-height:1.95;color:#33373E}
 
 /* 文だけの段に画像を添える */
-.why-photo{display:block;width:100%;height:auto;aspect-ratio:1240/480;object-fit:cover;margin-top:clamp(32px,4vw,56px);border-radius:18px}
+.why-photo{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;margin-top:clamp(32px,4vw,56px);border-radius:18px}
 .ny a{grid-template-columns:clamp(120px,14vw,200px) minmax(0,5fr) minmax(0,7fr);grid-template-areas:"img q a";align-items:center}
 .ny-img{grid-area:img;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:12px;box-shadow:0 0 0 1px rgba(30,32,36,.06)}
 @media (max-width:860px){.ny a{grid-template-columns:112px minmax(0,1fr);grid-template-areas:"img q" "img a";gap:4px 16px;align-items:start}.ny-q{font-size:19px}.ny-a{font-size:15px}}
